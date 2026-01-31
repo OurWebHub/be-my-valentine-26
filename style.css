@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: "Baloo 2", cursive;
+}
+
+body {
+  background: linear-gradient(135deg, #ffd1dc, #ffe5b4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main container */
+/* Main container - FULL RESPONSIVE */
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;  /* Text top, GIF middle, buttons bottom */
+  align-items: center;
+  padding: 5vw;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+
+/* Responsive heading */
+h1 {
+  color: #c0392b;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 2vh;
+}
+
+/* GIF fills ALL available space between text and buttons */
+.gif {
+  flex: 1;                    /* Takes all available space */
+  max-width: 85vw;            /* Prevents edge overflow */
+  max-height: 50vh;           /* Reasonable height cap */
+  width: auto;                /* Maintains aspect ratio */
+  height: auto;
+  object-fit: contain;        /* Perfect scaling */
+  margin: 2vh auto;           /* Perfect centering */
+}
+
+
+
+/* Buttons container - ANTI-OVERLAP */
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(20px, 8vw, 60px);
+  width: 100%;
+  margin-top: auto;
+  padding-bottom: 4vh;
+  flex-wrap: wrap; /* Emergency wrap */
+}
+
+/* Responsive buttons */
+button {
+  border: none;
+  border-radius: 16px;
+  padding: clamp(12px, 3vh, 18px) clamp(24px, 6vw, 40px);
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  white-space: nowrap;
+  min-width: 90px; /* Prevents tiny buttons */
+  flex: 0 1 auto;
+}
+
+
+/* YES button polish */
+#yesBtn {
+  background: #e74c3c;
+  color: white;
+  box-shadow: 0 8px 0 #c0392b;
+  transform-origin: center;
+}
+
+#yesBtn:active {
+  transform: scale(0.95);
+  box-shadow: 0 4px 0 #c0392b;
+}
+
+/* NO button */
+#noBtn {
+  background: #2ecc71;
+  color: white;
+}
+
+/* Fullscreen YES - COMPLETE OVERRIDE */
+/* Fullscreen YES - FIXED */
+.fullscreen-yes {
+  all: unset !important;        /* Nuclear reset - clears ALL styles */
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+  color: white !important;
+  font-family: "Baloo 2", cursive !important;
+  font-size: clamp(6vw, 18vw, 12vw) !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 9999 !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+
+/* Utilities */
+.hidden {
+  display: none;
+}
